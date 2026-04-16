@@ -38,3 +38,31 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+## Added in this batch
+
+- Cookie-based auth
+- Signup/login/logout APIs
+- Organization create/list APIs
+- Chatbot create/list/update APIs
+- File list/delete APIs
+- Conversation list/message APIs
+- Lead extraction and lead list API
+- Hosted chatbot page
+- Domain restriction support
+- Improved embeddable widget with branding
+
+## Main dashboard routes
+
+- `/signup`
+- `/login`
+- `/dashboard/app`
+- `/dashboard/bot/[id]`
+- `/dashboard/conversation/[id]`
+- `/bot/[slug]`
+
+## Important new env variable
+
+Add this to `.env.local`:
+
+```env
+AUTH_SECRET=your_super_secret_string
