@@ -1,5 +1,6 @@
 import pool from "../../../lib/db.js";
 import { requireSessionUser } from "../../../lib/auth/requireSessionUser.js";
+import { withTenant } from "../../../lib/dbTenant.js";
 
 export default async function handler(req, res) {
   try {
@@ -12,7 +13,7 @@ export default async function handler(req, res) {
 
     const accessCheck = await pool.query(
       `
-      SELECT c.id
+      SELECT c.id, c.organization_id
       FROM chatbots c
       INNER JOIN organization_members om
         ON om.organization_id = c.organization_id
@@ -23,24 +24,28 @@ export default async function handler(req, res) {
       [chatbotId, user.id]
     );
 
-    if (!accessCheck.rows[0]) {
+    const chatbot = accessCheck.rows[0];
+
+    if (!chatbot) {
       return res.status(403).json({ error: "Forbidden" });
     }
 
-    const result = await pool.query(
-      `
-      SELECT
-        file_count,
-        conversation_count,
-        lead_count,
-        tokens_used,
-        vector_queries
-      FROM chatbot_stats
-      WHERE chatbot_id = $1
-      LIMIT 1
-      `,
-      [chatbotId]
-    );
+    const result = await withTenant(chatbot.organization_id, async (db) => {
+      return db.query(
+        `
+        SELECT
+          file_count,
+          conversation_count,
+          lead_count,
+          tokens_used,
+          vector_queries
+        FROM chatbot_stats
+        WHERE chatbot_id = $1
+        LIMIT 1
+        `,
+        [chatbotId]
+      );
+    });
 
     const stats = result.rows[0] || {
       file_count: 0,
@@ -60,9 +65,8 @@ export default async function handler(req, res) {
         vectorQueries: stats.vector_queries
       }
     });
-
   } catch (error) {
-    console.error(error);
+    console.error("Analytics summary error:", error);
     return res.status(500).json({ error: "Failed to load analytics" });
   }
 }

@@ -16,7 +16,7 @@ export default async function handler(req, res) {
         primary_color,
         logo_url
       FROM chatbots
-      WHERE public_widget_key = $1 AND status = 'active'
+      WHERE public_widget_key = $1 AND status = 'published'
       LIMIT 1
       `,
       [publicWidgetKey]

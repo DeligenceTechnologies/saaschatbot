@@ -12,6 +12,7 @@ export default async function handler(req, res) {
 
   try {
     const user = await requireUser(req);
+
     const {
       organizationId,
       name,
@@ -24,6 +25,13 @@ export default async function handler(req, res) {
       bubbleShape,
       fontFamily
     } = req.body;
+
+    const normalizedAllowedDomains = Array.isArray(allowedDomains)
+      ? allowedDomains.map((d) => String(d).trim()).filter(Boolean)
+      : String(allowedDomains || "")
+          .split(",")
+          .map((d) => d.trim())
+          .filter(Boolean);
 
     if (!organizationId || !name || !name.trim()) {
       return res.status(400).json({
@@ -84,7 +92,7 @@ export default async function handler(req, res) {
         slug,
         welcomeMessage || "Hi! How can I help you today?",
         primaryColor || "#111827",
-        allowedDomains || "",
+        normalizedAllowedDomains,
         promptTemplate || "",
         status || "draft",
         themeName || "modern",

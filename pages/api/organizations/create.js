@@ -69,7 +69,7 @@ export default async function handler(req, res) {
       [
         organization.id,
         "free",
-        1,
+        2,
         20,
         500,
         200,
