@@ -442,16 +442,19 @@ Schema-per-organization isolation, commercial billing,
 comprehensive security testing, and operational hardening
 remain development priorities.
 
+
 ## License
 
-This project is proprietary software.
+This project is licensed under the MIT License.
 
-See the LICENSE file for applicable ownership and usage restrictions.
+The software may be used, modified, distributed, and
+commercialized in accordance with the terms of the MIT License.
 
-Third-party dependencies remain subject to their respective licenses.
+See the [LICENSE](LICENSE) file for complete licensing terms.
+
+Third-party libraries, frameworks, and dependencies remain
+subject to their respective licenses.
 
 ## Copyright
 
-Copyright (c) 2026. All rights reserved.
-
-Refer to the LICENSE file for copyright ownership information.
+Copyright (c) 2026 Deligence Technologies Inc. - co-creating digital solutions.
