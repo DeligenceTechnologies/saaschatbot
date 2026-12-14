@@ -39,3 +39,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Environment configuration template
+!.env.example
+
+# Additional sensitive files
+*.key
+credentials.json
+secrets.json
+
+# Application logs
+*.log
+
+# Temporary files
+/tmp/
+/temp/
+/uploads/
+
+# IDE configuration
+.vscode/
+.idea/
